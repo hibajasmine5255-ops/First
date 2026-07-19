@@ -1,0 +1,71 @@
+#include<stdio.h>
+
+void heapSort(int*, int);
+void buildheap(int*, int);
+void heapify(int*, int, int);
+void display(int*, int);
+
+int main(){
+    int arr[100], size;
+    printf("Enter the size of the array : ");
+    scanf("%d", &size);
+
+    printf("Enter %d elements : ", size);
+    for(int i = 0 ; i< size ;i++){
+        scanf("%d", &arr[i]);
+    }
+
+    printf("\nArray before sorting : ");
+    display(arr, size);
+
+    heapSort(arr, size);
+
+    printf("\nArray after sorting : ");
+    display(arr, size);
+
+    return 0;
+}
+
+void display(int* a, int n){
+    for(int i = 0; i<n ; i++){
+        printf("%d\t", a[i]);
+    }
+    printf("\n");
+}
+
+void heapSort(int* a, int n){
+    buildheap(a, n);
+
+    for(int i = n-1 ; i >= 1 ; i--){
+        int temp = a[0];
+        a[0] = a[i];
+        a[i] = temp;
+
+        heapify(a, i, 0);
+    }
+}
+
+void buildheap(int*a, int n){
+    for(int i = n/2-1 ; i >= 0 ; i--){
+        heapify(a, n, i);
+    }
+}
+
+void heapify(int* a, int n, int index){
+    int left = 2*index + 1;
+    int right = 2*index + 2;
+    int largest = index;
+
+    if(left < n && a[left] > a[largest])
+        largest = left;
+    if(right < n && a[right] > a[largest])
+        largest = right;
+
+    if(largest != index){
+        int temp = a[largest];
+        a[largest] = a[index];
+        a[index] = temp;
+
+        heapify(a, n, largest);
+    }
+}
